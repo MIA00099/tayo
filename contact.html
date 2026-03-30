@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - House of Tayo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; }
+
+        nav { padding: 2rem 5%; display: flex; justify-content: space-between; position: absolute; width: 100%; z-index: 10; }
+        nav a { color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.9rem; }
+
+        .contact-layout { display: flex; min-height: 100vh; }
+        
+        /* Left Info Side */
+        .info-panel { width: 40%; background-color: #0a0a0a; padding: 10rem 5%; display: flex; flex-direction: column; justify-content: center; }
+        .info-panel h2 { font-size: 2rem; font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; }
+        .info-panel p { color: #888; font-weight: 300; line-height: 1.8; margin-bottom: 2rem; }
+        .contact-details { list-style: none; }
+        .contact-details li { margin-bottom: 1rem; color: #ccc; font-weight: 300; letter-spacing: 0.05em;}
+
+        /* Right Form Side */
+        .form-panel { width: 60%; padding: 10rem 10%; display: flex; align-items: center; }
+        .bespoke-form { width: 100%; max-width: 600px; }
+        
+        /* Floating Labels CSS */
+        .input-group { position: relative; margin-bottom: 3rem; }
+        .input-group input, .input-group textarea { width: 100%; padding: 10px 0; font-size: 1.1rem; color: #fff; background: transparent; border: none; border-bottom: 1px solid #333; outline: none; transition: border-color 0.3s; font-family: 'Inter', sans-serif; resize: none; }
+        .input-group label { position: absolute; top: 10px; left: 0; font-size: 1.1rem; color: #666; pointer-events: none; transition: 0.3s ease all; font-weight: 300; }
+        
+        .input-group input:focus ~ label, .input-group input:valid ~ label,
+        .input-group textarea:focus ~ label, .input-group textarea:valid ~ label { top: -20px; font-size: 0.8rem; color: #fff; letter-spacing: 0.1em; text-transform: uppercase; }
+        .input-group input:focus, .input-group textarea:focus { border-bottom: 1px solid #fff; }
+
+        .submit-btn { padding: 1.2rem 3rem; background: #fff; color: #000; border: none; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; transition: background 0.3s, color 0.3s; width: 100%; margin-top: 1rem; }
+        .submit-btn:hover { background: #ccc; }
+
+        @media (max-width: 900px) {
+            .contact-layout { flex-direction: column; }
+            .info-panel, .form-panel { width: 100%; padding: 6rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: 700;">House of Tayo</a>
+        <a href="index.html">Back to Home</a>
+    </nav>
+
+    <div class="contact-layout">
+        <div class="info-panel">
+            <h2>Get in Touch</h2>
+            <p>Whether you are inquiring about a bespoke fitting, press opportunities, or carrying House of Tayo in your boutique, our team in Kigali is ready to assist you.</p>
+            <ul class="contact-details">
+                <li>📍 KG 9 Ave, Kigali, Rwanda</li>
+                <li>📧 info@houseoftayo.com</li>
+                <li>📞 +250 784 058 996</li>
+            </ul>
+        </div>
+
+        <div class="form-panel">
+            <form class="bespoke-form" onsubmit="event.preventDefault(); alert('Backend PHP integration ready for setup!');">
+                <div class="input-group">
+                    <input type="text" id="name" required>
+                    <label for="name">Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" required>
+                    <label for="email">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="subject" required>
+                    <label for="subject">Subject</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" rows="4" required></textarea>
+                    <label for="message">Your Message</label>
+                </div>
+                <button type="submit" class="submit-btn">Send Inquiry</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

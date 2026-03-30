@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press - House of Tayo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; overflow: hidden; }
+
+        nav { padding: 2rem 5%; display: flex; justify-content: space-between; position: absolute; width: 100%; z-index: 20; }
+        nav a { color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.9rem; font-family: 'Inter', sans-serif; font-weight: 300;}
+
+        /* Background Image Reveal */
+        .press-bg { 
+            position: absolute; 
+            inset: 0; 
+            background-size: cover; 
+            background-position: center; 
+            opacity: 0; 
+            transition: opacity 0.5s ease, transform 1.5s ease; 
+            z-index: 1; 
+            filter: grayscale(100%); /* Adds a high-fashion, editorial feel */
+        }
+
+        /* Kinetic Typography List */
+        .press-section { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10; }
+        .press-list { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+        
+        .press-list li { 
+            font-size: clamp(3rem, 8vw, 8rem); 
+            font-weight: 700; 
+            color: transparent; 
+            -webkit-text-stroke: 1px #333; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: all 0.4s ease; 
+            line-height: 1; 
+        }
+        
+        .press-list li:hover { 
+            color: #fff; 
+            -webkit-text-stroke: 1px #fff; 
+            transform: scale(1.05); 
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: 700;">House of Tayo</a>
+        <a href="index.html">Back to Home</a>
+    </nav>
+
+    <div class="press-bg" id="press-bg"></div>
+
+    <section class="press-section">
+        <ul class="press-list">
+            <li data-img="url('assets/8fL89cCzSCzd62mSANDkM-.png')">Vogue</li>
+            <li data-img="url('assets/ax-KEXiURnl5eBE8sePk5q.png')">GQ Africa</li>
+            <li data-img="url('assets/bwPr-U416S2ekbIOPMD41P.png')">CNN Style</li>
+            <li data-img="url('assets/ac1GQibmuhAaohN2Lwwk03.png')">Forbes</li>
+        </ul>
+    </section>
+
+    <script>
+        const pressItems = document.querySelectorAll('.press-list li');
+        const pressBg = document.getElementById('press-bg');
+
+        pressItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                // Change background image and show it
+                pressBg.style.backgroundImage = item.getAttribute('data-img');
+                pressBg.style.opacity = '0.4'; 
+                pressBg.style.transform = 'scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                // Hide background when not hovering
+                pressBg.style.opacity = '0';
+                pressBg.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

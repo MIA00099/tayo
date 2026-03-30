@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - House of Tayo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset & Global --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; overflow-x: hidden; }
+        
+        /* --- Navigation --- */
+        nav { 
+            padding: 2rem 5%; display: flex; justify-content: space-between; 
+            position: fixed; width: 100%; z-index: 100; 
+            background: linear-gradient(to bottom, rgba(5,5,5,0.8), transparent); 
+        }
+        nav a { color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.9rem; font-weight: 500;}
+
+        /* --- Scroll Zoom Section (Inspired by the YouTube Short) --- */
+        .zoom-scroll-container {
+            /* This height dictates how long the user has to scroll to complete the animation */
+            height: 350vh; 
+            position: relative;
+        }
+
+        .sticky-viewport {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #050505;
+        }
+
+        .zoom-target {
+            position: relative;
+            width: 35vw; /* Starting size */
+            height: 50vh;
+            border-radius: 8px;
+            overflow: hidden;
+            transform-origin: center center;
+            will-change: transform;
+            /* Box shadow for 3D depth */
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .zoom-target img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.5s ease;
+        }
+
+        /* Floating Text Over Image */
+        .center-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #fff;
+            z-index: 10;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* --- Content Section Revealed After Zoom --- */
+        .content-section {
+            position: relative;
+            padding: 10rem 5%;
+            background-color: #0a0a0a;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+        }
+
+        .text-block {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .text-block h2 {
+            font-size: 2.5rem; font-weight: 300; letter-spacing: 0.15em; 
+            text-transform: uppercase; margin-bottom: 2rem; color: #fff;
+        }
+
+        .text-block p {
+            font-size: 1.2rem; line-height: 1.8; color: #a3a3a3; 
+            font-weight: 300; margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .zoom-target { width: 80vw; height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: 700;">House of Tayo</a>
+        <a href="index.html">Back to Home</a>
+    </nav>
+
+    <div class="zoom-scroll-container" id="zoomContainer">
+        <div class="sticky-viewport">
+            <h1 class="center-title" id="zoomText">The Genesis</h1>
+            
+            <div class="zoom-target" id="zoomElement">
+                <img src="assets/ax-KEXiURnl5eBE8sePk5q.png" alt="Founder in Kigali">
+            </div>
+        </div>
+    </div>
+
+    <section class="content-section">
+        <div class="text-block">
+            <h2>Our Artisans</h2>
+            <p>House of Tayo was born from a simple desire: to showcase African elegance through a contemporary lens.</p>
+            <p>Every thread has its tailor. Operating right here in Kigali, our atelier is the heartbeat of the brand. By working exclusively with local artisans, we don't just create luxury clothing; we cultivate stable, meaningful opportunities within our community.</p>
+        </div>
+    </section>
+
+    <script>
+        // JavaScript for Smooth Scroll Zoom (Like the YouTube Video)
+        const zoomContainer = document.getElementById('zoomContainer');
+        const zoomElement = document.getElementById('zoomElement');
+        const zoomText = document.getElementById('zoomText');
+
+        // We use requestAnimationFrame for butter-smooth animation
+        let scrollY = window.scrollY;
+        let ticking = false;
+
+        function updateAnimation() {
+            const rect = zoomContainer.getBoundingClientRect();
+            
+            // Calculate how far we've scrolled through the container (0 to 1)
+            // Subtracting window.innerHeight so the animation completes right as the next section comes up
+            const scrollProgress = Math.max(0, Math.min(1, -rect.top / (rect.height - window.innerHeight)));
+            
+            // 1. Scale the Image (starts at 1, zooms up to 30 to cover the whole screen)
+            // Using a cubic ease-in curve (Math.pow) makes the zoom start slow and accelerate fast
+            const easeProgress = Math.pow(scrollProgress, 3);
+            const scaleValue = 1 + (easeProgress * 30);
+            
+            // 2. Fade out the text as we zoom in
+            const textOpacity = 1 - (scrollProgress * 2.5);
+            
+            // 3. Fade out the image slightly at the very end to transition into the next black section smoothly
+            const imageOpacity = 1 - (easeProgress * 0.8);
+
+            // Apply transforms
+            zoomElement.style.transform = `scale(${scaleValue})`;
+            zoomElement.style.opacity = imageOpacity;
+            zoomText.style.opacity = Math.max(0, textOpacity);
+            zoomText.style.transform = `translate(-50%, -50%) scale(${1 + scrollProgress * 0.5})`;
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+            if (!ticking) {
+                window.requestAnimationFrame(updateAnimation);
+                ticking = true;
+            }
+        });
+
+        // Initialize once on load so it sets the correct position immediately
+        updateAnimation();
+    </script>
+</body>
+</html>
